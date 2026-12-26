@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="That's You">
+<meta name="theme-color" content="#2b1230">
+<meta name="format-detection" content="telephone=no">
+<title>That's You! controller</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6f61'/%3E%3Ccircle cx='11' cy='13' r='2.5' fill='%232b1230'/%3E%3Ccircle cx='21' cy='13' r='2.5' fill='%232b1230'/%3E%3Cpath d='M8 19q8 9 16 0' stroke='%232b1230' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*@@include web/styles.css@@*/
+/*@@include web/media.css@@*/</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+/*@@include web/js/net.js@@*/
+/*@@include shared/photo-effects.js@@*/
+/*@@include web/js/media.js@@*/
+/*@@include web/js/screens.js@@*/
+/*@@include web/js/app.js@@*/
+/*@@include shared/chat-browser.js@@*/
+outsideChatBrowser(() => App.start());
+}());
+</script>
+</body>
+</html>

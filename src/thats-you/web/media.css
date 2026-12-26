@@ -1,0 +1,70 @@
+/* Media module: photo and drawing screens */
+.m-photo, .m-draw, .m-photo *, .m-draw * { box-sizing: border-box; }
+.m-photo [hidden] { display: none !important; }
+
+.m-btn {
+  min-width: 40px; min-height: 40px; margin: 0; padding: 0 12px;
+  border: 0; border-radius: 10px;
+  background: var(--card, #2a2540); color: var(--text, #fff);
+  font: 600 15px/1.2 system-ui, -apple-system, sans-serif;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none;
+}
+.m-btn:disabled { opacity: .4; }
+.m-btn:focus-visible { outline: 3px solid var(--text, #fff); outline-offset: 1px; }
+.m-primary, .m-take { background: var(--accent, #ffcc33); color: #1a1626; }
+.m-danger { background: #c62828; color: #fff; }
+.m-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.m-photo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; color: var(--text, #fff); }
+.m-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.m-photo-frame { width: min(100%, 320px, 42vh); border-radius: 14px; overflow: hidden; background: var(--card, #2a2540); }
+.m-photo-img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.m-take { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: min(100%, 320px); min-height: 160px; font-size: 22px; }
+.m-take .m-icon { width: 56px; height: 56px; }
+.m-note { margin: 0; font-size: 15px; text-align: center; }
+.m-note:empty { display: none; }
+.m-actions { display: flex; gap: 10px; width: min(100%, 320px); }
+.m-actions .m-btn { flex: 1; min-height: 52px; font-size: 17px; }
+
+.m-draw {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%;
+  color: var(--text, #fff); overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.m-draw-top { position: relative; flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; }
+.m-instruction {
+  flex: 1; min-width: 0; margin: 0; font: 600 14px/1.2 system-ui, -apple-system, sans-serif;
+  overflow-wrap: anywhere; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+}
+.m-instruction.m-open { -webkit-line-clamp: unset; }
+.m-clear { min-width: 62px; padding: 0 8px; }
+.m-stage { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+.m-board { position: relative; flex: none; background: #fff; border-radius: 6px; overflow: hidden; }
+.m-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.m-ink { cursor: crosshair; }
+.m-palette, .m-tools { flex: none; display: grid; grid-template-columns: repeat(7, minmax(40px, 1fr)); gap: 2px 4px; }
+.m-tool, .m-swatch { display: flex; align-items: center; justify-content: center; padding: 0; }
+.m-tool { min-height: 44px; }
+.m-swatch { background: transparent; }
+.m-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); }
+.m-swatch.m-on .m-dot { width: 38px; height: 38px; border: 4px solid var(--accent, #ffcc33); }
+.m-tool.m-on { background: var(--accent, #ffcc33); color: #1a1626; }
+.m-size { border-radius: 50%; background: currentColor; }
+.m-size-0 { width: 6px; height: 6px; }
+.m-size-1 { width: 13px; height: 13px; }
+.m-size-2 { width: 23px; height: 23px; }
+
+/* Short screens: one scrolling colour row leaves more room to draw. */
+@media (max-height: 500px) {
+  .m-palette { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .m-swatch { flex: 0 0 40px; touch-action: pan-x; }
+}
+
+/* Photo effects */
+.fx-row { flex: none; display: flex; gap: 8px; width: 100%; max-width: 100%; padding: 4px 2px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+.fx { flex: none; width: 72px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text, #fff); font: 600 11px/1.2 system-ui, -apple-system, sans-serif; text-align: center; }
+.fx canvas { display: block; width: 72px; height: 72px; margin-bottom: 4px; object-fit: cover; border-radius: 10px; border: 3px solid transparent; }
+.fx[aria-pressed="true"] canvas { border-color: var(--accent, #ffcc33); }
+.fx:disabled { opacity: .5; }

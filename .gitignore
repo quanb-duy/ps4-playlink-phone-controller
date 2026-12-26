@@ -1,0 +1,6 @@
+# Game logs hold player names, answers and device ids
+*.log
+.env*
+.DS_Store
+node_modules/
+dist/*.html
